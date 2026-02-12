@@ -1,0 +1,39 @@
+package com.example.quiz_1141121.res;
+
+// code 跟 message 為共同使用的屬性 所以我們可以拉出來 另建 class 再讓 其他 res 繼承
+public class BasicRes {
+	
+	private int code;
+	
+	private String message;
+
+	public BasicRes() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public BasicRes(int code, String message) {
+		super();
+		this.code = code;
+		this.message = message;
+	}
+
+	public int getCode() {
+		return code;
+	}
+
+	public void setCode(int code) {
+		this.code = code;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
+	}
+	
+	
+	
+}

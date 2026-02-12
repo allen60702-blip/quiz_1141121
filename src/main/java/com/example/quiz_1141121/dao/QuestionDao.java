@@ -1,0 +1,62 @@
+package com.example.quiz_1141121.dao;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.example.quiz_1141121.entity.Question;
+import com.example.quiz_1141121.entity.QuestionId;
+
+@Repository
+public interface QuestionDao extends JpaRepository<Question, QuestionId>{
+	
+	// 新增問題
+	@Modifying
+	@Transactional
+	@Query(value = "insert into question (quiz_id, question_id, question, type, is_required, options) "//
+			+ " values (?1, ?2, ?3, ?4, ?5, ?6)", nativeQuery = true)
+	public void insert(int quizId, int questionId, String question, //
+			String type, boolean required, String options);
+	
+	@Query(value = "select * from question where quiz_id = ?1", nativeQuery = true)
+	public List<Question> getByQuizId(int quizId);
+	
+	@Modifying
+	@Transactional
+	@Query(value = "delete from question where quiz_id = ?1", nativeQuery = true)
+	public void delete(int quizId);
+	
+	@Modifying
+	@Transactional
+	@Query(value = "delete from question where quiz_id in(?1)", nativeQuery = true)
+	public void delete(List<Integer> idList);
+	
+//	@Query(value = "insert into question (quiz_id, question_id, question, type, is_required, options) "//
+//			+ " values (:inputQuizId, :inputQuestionId, :inputQuestion, :inputType, :inputIsRequired, :inputOptions) "//
+//			, nativeQuery = true)
+//	public void insertQuestion(//
+//			@Param("inputQuizId") int quizId, //
+//			@Param("inputQuestionId") int questionId, //
+//			@Param("inputQuestion") String question, //
+//			@Param("inputType") String type, //
+//			@Param("inputIsRequired") boolean required, //
+//			@Param("inputOptions") String options);
+	
+//	@Query(value = "insert into question (quiz_id, question_id, question, type, is_required, options) "
+//			+ " values (:inputQuizId, :inputQuestionId, :inputQuestion, :inputType, :inputIsRequired, :inputOptions) "
+//			+ " on duplicate key update", nativeQuery = true)
+//	public void upsertQuestion(//
+//			@Param("inputQuizId") int quizId, //
+//			@Param("inputQuestionId") int questionId, //
+//			@Param("inputQuestion") String question, //
+//			@Param("inputType") String type, //
+//			@Param("inputIsRequired") boolean isRequired, //
+//			@Param("inputOptions") String options);
+
+}
